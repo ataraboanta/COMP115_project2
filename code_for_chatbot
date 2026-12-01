@@ -1,0 +1,106 @@
+import random
+ 
+# function for greeting the user
+def greet_user():
+   print("Hi! I'm your virtual assistant.")
+   print("I can help you choose a movie, tell you a joke, share the latest news, or recommend a tasty snack!")
+   print("Let's get started! What are you interested in?")
+   print("1. Get a movie recommendation")
+   print("2. Hear a joke")
+   print("3. Latest news")
+   print("4. Get a snack recommendation")
+   print("5. Exit")
+ 
+# A feature for recommending movies based on your mood
+def recommend_movie():
+   moods = {
+    "sad": ["Titanic", "Knockin' on Heaven's Door", "The Green Mile"],
+    "happy": ["The Hangover", "Grown Ups", "Mission: Impossible"],
+    "romantic": ["The Notebook", "Shakespeare in Love", "Love and Doves"],
+    "scary": ["It", "Saw", "The Ring"],
+    "action": ["John Wick", "The Terminator", "Mad Max"]
+}
+   print("What is your mood?")
+   print("1. sad")
+   print("2. happy")
+   print("3. romantic")
+   print("4. scary")
+   print("5. action")
+   choice = input("Enter a number: ")
+   
+   if choice == "1":
+       mood = "sad"
+   elif choice == "2":
+       mood = "happy"
+   elif choice == "3":
+       mood = "romantic"
+   elif choice == "4":
+       mood = "scary"
+   elif choice == "5":
+       mood = "action"
+   else:
+       print("Invalid choice. Please try again.")
+       return
+   
+   movie = random.choice(moods[mood])
+   print(f"Based on your {mood} mood, I recommend watching {movie}!")
+ 
+# Function to tell a joke
+def tell_joke():
+   jokes = [
+        "Why don't programmers like nature? It has too many bugs.",
+        "What does a programmer say when it's too hot? I'm experiencing a terminal condition!",
+        "Why do programmers confuse Halloween and Christmas? Because Oct 31 == Dec 25."
+   ]
+   joke = random.choice(jokes)
+   print(joke)
+ 
+# Function to display the latest news
+def latest_news():
+   print("Here are the latest news updates")
+   print("1. A new Marvel movie is coming out next week.")
+   print("2. Scientists have discovered a new planet in our galaxy.")
+   print("3. A new artificial intelligence project has been launched in Russia.")
+ 
+# Function to recommend a snack
+def recommend_snack():
+    print("What kind of snack would you like?")
+    print("1. Chocolate")
+    print("2. Chips")
+    print("3. Cookies")
+   
+    choice = input("Enter a number: ")
+
+    if choice == "1":
+        print("I recommend some delicious chocolate!")
+    elif choice == "2":
+        print("I recommend some crispy chips!")
+    elif choice == "3":
+        print("I recommend some tasty cookies!")
+    else:
+        print("Invalid choice. Returning to the main menu.")
+ 
+ # Main chatbot loop
+def chatbot():
+    while True:
+        greet_user()
+        choice = input("Enter a number: ")
+        if choice == "1":
+            recommend_movie()
+        elif choice == "2":
+            tell_joke()
+        elif choice == "3":
+            latest_news()
+        elif choice == "4":
+            recommend_snack()
+        elif choice == "5":
+            print("Goodbye! I'll be happy to help you again!")
+            break
+        else:
+            print("Invalid choice. Please try again.")
+
+        input("Press Enter to continue...\n")
+ 
+# Run the chatbot
+if __name__ == "__main__":
+   chatbot()
